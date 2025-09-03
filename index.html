@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="calculator">
+    <h2>⚡ AI-Style Scientific Calculator</h2>
+    
+    <form method="POST" class="calc-form">
+      <!-- Display -->
+      <input type="text" name="num1" id="display" placeholder="0" readonly>
+      <input type="hidden" name="num2" id="num2">
+
+      <!-- Button Grid -->
+      <div class="buttons">
+        <button type="button" onclick="appendValue('7')">7</button>
+        <button type="button" onclick="appendValue('8')">8</button>
+        <button type="button" onclick="appendValue('9')">9</button>
+        <button type="submit" name="operation" value="divide">÷</button>
+
+        <button type="button" onclick="appendValue('4')">4</button>
+        <button type="button" onclick="appendValue('5')">5</button>
+        <button type="button" onclick="appendValue('6')">6</button>
+        <button type="submit" name="operation" value="multiply">×</button>
+
+        <button type="button" onclick="appendValue('1')">1</button>
+        <button type="button" onclick="appendValue('2')">2</button>
+        <button type="button" onclick="appendValue('3')">3</button>
+        <button type="submit" name="operation" value="subtract">−</button>
+
+        <button type="button" onclick="appendValue('0')">0</button>
+        <button type="button" onclick="appendValue('.')">.</button>
+        <button type="submit" name="operation" value="add">+</button>
+        <button type="reset" onclick="clearDisplay()">C</button>
+
+        <!-- Scientific -->
+        <button type="submit" name="operation" value="sqrt">√</button>
+        <button type="submit" name="operation" value="power">x^y</button>
+        <button type="submit" name="operation" value="sin">sin</button>
+        <button type="submit" name="operation" value="cos">cos</button>
+        <button type="submit" name="operation" value="tan">tan</button>
+        <button type="submit" name="operation" value="log">log</button>
+      </div>
+    </form>
+
+    {% if result != "" %}
+      <h3 class="result">Result: {{ result }}</h3>
+    {% endif %}
+  </div>
+
+  <script>
+    function appendValue(val) {
+      document.getElementById("display").value += val;
+    }
+    function clearDisplay() {
+      document.getElementById("display").value = "";
+    }
+  </script>
+</body>
+</html>
